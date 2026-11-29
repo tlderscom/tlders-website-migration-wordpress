@@ -1,0 +1,25 @@
+/* TLDers Website Migration. Uses --tlders-* variables from TLDers Core. */
+.tlders-mig__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .5rem 1rem; margin-bottom: 1rem; }
+.tlders-mig__title { margin: 0; flex-basis: 100%; }
+.tlders-mig__progress { margin: 0; display: flex; align-items: center; gap: .6rem; }
+.tlders-mig__progress progress { width: 12rem; max-width: 50vw; height: .7rem; accent-color: var(--tlders-ok); }
+.tlders-mig__actions { margin: 0; display: flex; gap: .5rem; }
+.tlders-mig__actions button { font: inherit; font-size: .88em; padding: .35em .8em; cursor: pointer; border: 1px solid var(--tlders-border); border-radius: var(--tlders-radius); background: transparent; color: inherit; }
+.tlders-mig__phase { border: 1px solid var(--tlders-border); border-radius: var(--tlders-radius); padding: .5rem 1rem 1rem; margin: 0 0 1rem; }
+.tlders-mig__phase legend { font-weight: 700; padding: 0 .4rem; }
+.tlders-mig__phase ul { list-style: none; margin: 0; padding: 0; }
+.tlders-mig__phase li { padding: .4rem 0; border-bottom: 1px solid rgba(127,127,127,.15); }
+.tlders-mig__phase li:last-child { border-bottom: 0; }
+.tlders-mig__phase label { display: flex; gap: .55rem; align-items: baseline; cursor: pointer; }
+.tlders-mig__phase input { flex: none; width: 1.1rem; height: 1.1rem; accent-color: var(--tlders-ok); }
+.tlders-mig__phase li.is-done .tlders-mig__task { text-decoration: line-through; color: var(--tlders-muted); }
+.tlders-mig__tip { margin: .15rem 0 0 1.65rem; font-size: .86em; color: var(--tlders-muted); }
+.tlders-mig__advice { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .45rem; }
+.tlders-mig__advice li { padding: .55rem .8rem; border-radius: var(--tlders-radius); border-left: 4px solid; }
+.tlders-mig__advice .is-ok { border-color: var(--tlders-ok); background: rgba(21,128,61,.06); }
+.tlders-mig__advice .is-warn { border-color: var(--tlders-warn); background: rgba(180,83,9,.07); }
+.tlders-mig__advice .is-bad { border-color: var(--tlders-bad); background: rgba(185,28,28,.07); }
+@media print {
+	.tlders-mig__actions, .tlders-mig__progress { display: none; }
+	.tlders-mig__phase { break-inside: avoid; }
+}
