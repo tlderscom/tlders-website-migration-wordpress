@@ -1,6 +1,7 @@
 <?php
 namespace TLDers\Migration;
 
+use TLDers\Core\Features;
 use TLDers\Core\Domain;
 use TLDers\Core\Module as Base;
 use WP_REST_Request;
@@ -18,7 +19,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.1.0';
+		return '0.2.0';
 	}
 
 	public function description(): string {
@@ -26,11 +27,28 @@ final class Module extends Base {
 	}
 
 	public function shortcodes(): array {
-		return array( 'tlders_migration_checklist', 'tlders_migration_check' );
+		return array( 'tlders_migration_checklist', 'tlders_migration_check', 'tlders_migration_help' );
 	}
 
 	protected function menu_title(): string {
 		return __( 'Migration', 'tlders-website-migration' );
+	}
+
+	public function free_features(): array {
+		return array(
+			__( 'Interactive migration checklists (WordPress, cPanel, email, any website)', 'tlders-website-migration' ),
+			__( 'Pre-migration DNS check with advice', 'tlders-website-migration' ),
+			__( 'Readiness report for this site', 'tlders-website-migration' ),
+		);
+	}
+
+	public function pro_features(): array {
+		return array(
+			'migration.editor' => array( 'label' => __( 'Checklist editor', 'tlders-website-migration' ), 'description' => __( 'Add, change and reorder checklist tasks, or create your own checklists, without code.', 'tlders-website-migration' ) ),
+			'migration.leads' => array( 'label' => __( '"Get migration help" form', 'tlders-website-migration' ), 'description' => __( 'A lead form routed to a host\'s migration team or any email address: [tlders_migration_help].', 'tlders-website-migration' ) ),
+			'migration.report' => array( 'label' => __( 'Printable readiness report', 'tlders-website-migration' ), 'description' => __( 'The readiness report as a printable page you can save as PDF.', 'tlders-website-migration' ) ),
+			'migration.aftermove' => array( 'label' => __( 'After-move check', 'tlders-website-migration' ), 'description' => __( 'Compare the old and new server\'s answers for key pages before and after the DNS switch.', 'tlders-website-migration' ) ),
+		);
 	}
 
 	public function settings_fields(): array {
@@ -47,6 +65,8 @@ final class Module extends Base {
 	public function init(): void {
 		add_shortcode( 'tlders_migration_checklist', array( $this, 'shortcode_checklist' ) );
 		add_shortcode( 'tlders_migration_check', array( $this, 'shortcode_check' ) );
+		// "Get migration help" form: a TLDers Pro feature. Without Pro it outputs nothing.
+		add_shortcode( 'tlders_migration_help', static fn( $atts ) => (string) apply_filters( 'tlders_migration_help_html', '', (array) $atts ) );
 	}
 
 	public function register_routes(): void {
@@ -230,5 +250,13 @@ final class Module extends Base {
 			/* translators: %s time ago */
 			esc_html( sprintf( __( 'Last scanned %s ago.', 'tlders-website-migration' ), human_time_diff( (int) $r['generated'] ) ) )
 		);
+
+		/** TLDers Pro adds its tools for this plugin here. */
+		do_action( 'tlders_migration_settings_extra', $this );
+		foreach ( array_keys( $this->pro_features() ) as $id ) {
+			if ( ! Features::can_use( $id ) ) {
+				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+			}
+		}
 	}
 }

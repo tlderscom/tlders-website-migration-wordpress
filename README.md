@@ -2,7 +2,7 @@
 
 Hosting migration tools for WordPress: interactive checklists for your visitors, a pre-migration DNS check, and a migration-readiness report for your own site.
 
-**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress).
+**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.3.0 or newer**.
 **Requirements:** WordPress 6.5+, PHP 8.0+.
 
 ## Features
@@ -24,6 +24,20 @@ Hosting migration tools for WordPress: interactive checklists for your visitors,
 | `[tlders_migration_check]` | The pre-migration DNS check |
 
 Developers can change the checklists with the `tlders_migration_checklists` filter, and the provider detection with `tlders_migration_dns_providers` and `tlders_migration_mail_providers`.
+
+## Free and Pro
+Everything above is free and complete. [TLDers Pro](https://tlders.com/) adds:
+- **Checklist editor:** add, change and reorder tasks in **TLDers → Migration**, or create your own checklists, without code.
+- **"Get migration help" form:** `[tlders_migration_help host="…"]` sends leads to a host's migration team or any email address, and keeps them in a list you can export.
+- **Printable readiness report:** open the report as a clean page to print or save as PDF.
+- **After-move check:** compare what the old and new servers return for key pages (status, redirects, title, size) before you switch DNS.
+
+**Hooks** (version 0.2.0):
+- `tlders_migration_types` filters the checklist types; `tlders_migration_checklists` (already in 0.1.0) filters the tasks.
+- `tlders_migration_help_html` fills the `[tlders_migration_help]` shortcode, which outputs nothing without Pro.
+
+## Your data
+Settings are removed on uninstall only if you choose to delete data. Checklist progress lives in each visitor's browser. See `uninstall.php`.
 
 ## Install
 Copy this folder to `wp-content/plugins/tlders-website-migration/` (the folder must be named `tlders-website-migration`), or zip it and upload it in **Plugins → Add New → Upload**. Then activate it.

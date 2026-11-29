@@ -9,11 +9,14 @@ defined( 'ABSPATH' ) || exit;
 final class Checklists {
 
 	public static function types(): array {
-		return array(
-			'wordpress' => __( 'WordPress site', 'tlders-website-migration' ),
-			'cpanel'    => __( 'cPanel / shared hosting account', 'tlders-website-migration' ),
-			'email'     => __( 'Email', 'tlders-website-migration' ),
-			'generic'   => __( 'Any website', 'tlders-website-migration' ),
+		return apply_filters(
+			'tlders_migration_types',
+			array(
+				'wordpress' => __( 'WordPress site', 'tlders-website-migration' ),
+				'cpanel'    => __( 'cPanel / shared hosting account', 'tlders-website-migration' ),
+				'email'     => __( 'Email', 'tlders-website-migration' ),
+				'generic'   => __( 'Any website', 'tlders-website-migration' ),
+			)
 		);
 	}
 
