@@ -17,7 +17,8 @@ final class Preflight {
 		return apply_filters(
 			'tlders_migration_dns_providers',
 			array(
-				'cloudflare.com'        => 'Cloudflare',
+				// Text to match name servers against; nothing is loaded from these addresses.
+				'cloudflare.com'        => 'Cloudflare', // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent
 				'domaincontrol.com'     => 'GoDaddy',
 				'registrar-servers.com' => 'Namecheap',
 				'awsdns'                => 'Amazon Route 53',

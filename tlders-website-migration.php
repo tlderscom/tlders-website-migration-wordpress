@@ -3,7 +3,7 @@
  * Plugin Name:       TLDers Website Migration
  * Plugin URI:        https://tlders.com/
  * Description:       Hosting migration tools: interactive checklists, a pre-migration DNS check and a migration-readiness report for your own site. Shortcodes: [tlders_migration_checklist] [tlders_migration_check] [tlders_migration_help] (Pro)
- * Version:           0.2.0
+ * Version:           0.2.1
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  tlders-core

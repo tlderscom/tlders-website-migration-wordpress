@@ -19,7 +19,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.2.0';
+		return '0.2.1';
 	}
 
 	public function description(): string {
@@ -245,8 +245,8 @@ final class Module extends Base {
 		printf(
 			'<form method="post" action="%s"><input type="hidden" name="action" value="tlders_migration_rescan">%s<p>%s <small>%s</small></p></form>',
 			esc_url( admin_url( 'admin-post.php' ) ),
-			wp_nonce_field( 'tlders_migration_rescan', '_wpnonce', true, false ),
-			get_submit_button( __( 'Scan again', 'tlders-website-migration' ), 'secondary', 'submit', false ),
+			wp_nonce_field( 'tlders_migration_rescan', '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built by WordPress core.
+			get_submit_button( __( 'Scan again', 'tlders-website-migration' ), 'secondary', 'submit', false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built by WordPress core.
 			/* translators: %s time ago */
 			esc_html( sprintf( __( 'Last scanned %s ago.', 'tlders-website-migration' ), human_time_diff( (int) $r['generated'] ) ) )
 		);
