@@ -2,7 +2,7 @@
 
 Hosting migration tools for WordPress: interactive checklists for your visitors, a pre-migration DNS check, and a migration-readiness report for your own site.
 
-**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.3.0 or newer**.
+**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.4.0 or newer**.
 **Requirements:** WordPress 6.5+, PHP 8.0+.
 
 ## Features

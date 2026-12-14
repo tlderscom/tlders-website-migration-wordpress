@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.0
 Requires Plugins: tlders-core
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,10 @@ Deleting the plugin keeps its settings unless you tick **Delete a TLDers plugin'
 The DNS check sends the domain a visitor enters to Google Public DNS over HTTPS (https://dns.google/resolve) to read its public DNS records. Nothing else is sent. Google privacy policy: https://policies.google.com/privacy
 
 == Changelog ==
+
+= 0.2.2 =
+* Filter and escape output (WordPress.org plugin review).
+* Requires TLDers Core 0.4.0.
 
 = 0.2.1 =
 * Tested with WordPress 7.1. Code fixes found by Plugin Check.

@@ -19,7 +19,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.2.1';
+		return '0.2.2';
 	}
 
 	public function description(): string {
@@ -66,7 +66,7 @@ final class Module extends Base {
 		add_shortcode( 'tlders_migration_checklist', array( $this, 'shortcode_checklist' ) );
 		add_shortcode( 'tlders_migration_check', array( $this, 'shortcode_check' ) );
 		// "Get migration help" form: a TLDers Pro feature. Without Pro it outputs nothing.
-		add_shortcode( 'tlders_migration_help', static fn( $atts ) => (string) apply_filters( 'tlders_migration_help_html', '', (array) $atts ) );
+		add_shortcode( 'tlders_migration_help', static fn( $atts ) => self::kses( (string) apply_filters( 'tlders_migration_help_html', '', (array) $atts ) ) );
 	}
 
 	public function register_routes(): void {
@@ -100,13 +100,13 @@ final class Module extends Base {
 			}
 			$html .= '</ul></fieldset>';
 		}
-		return $html . '</div>';
+		return self::kses( $html . '</div>' );
 	}
 
 	public function shortcode_check(): string {
 		$this->enqueue_assets();
 		$field = '<label class="screen-reader-text" for="tlders-mig-domain">' . esc_html__( 'Domain name', 'tlders-website-migration' ) . '</label><input type="text" id="tlders-mig-domain" name="domain" placeholder="example.com" required spellcheck="false">';
-		return $this->tool_markup( 'tlders-mig-check', $field, __( 'Check before migrating', 'tlders-website-migration' ) );
+		return self::kses( $this->tool_markup( 'tlders-mig-check', $field, __( 'Check before migrating', 'tlders-website-migration' ) ) );
 	}
 
 	/* ---------------------------------------------------- Readiness report */
@@ -242,20 +242,20 @@ final class Module extends Base {
 			}
 			echo '</ul>';
 		}
-		printf(
+		echo wp_kses( sprintf(
 			'<form method="post" action="%s"><input type="hidden" name="action" value="tlders_migration_rescan">%s<p>%s <small>%s</small></p></form>',
 			esc_url( admin_url( 'admin-post.php' ) ),
-			wp_nonce_field( 'tlders_migration_rescan', '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built by WordPress core.
-			get_submit_button( __( 'Scan again', 'tlders-website-migration' ), 'secondary', 'submit', false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- HTML built by WordPress core.
+			wp_nonce_field( 'tlders_migration_rescan', '_wpnonce', true, false ),
+			get_submit_button( __( 'Scan again', 'tlders-website-migration' ), 'secondary', 'submit', false ),
 			/* translators: %s time ago */
 			esc_html( sprintf( __( 'Last scanned %s ago.', 'tlders-website-migration' ), human_time_diff( (int) $r['generated'] ) ) )
-		);
+		), \TLDers\Core\Module::allowed_html() );
 
 		/** TLDers Pro adds its tools for this plugin here. */
 		do_action( 'tlders_migration_settings_extra', $this );
 		foreach ( array_keys( $this->pro_features() ) as $id ) {
 			if ( ! Features::can_use( $id ) ) {
-				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+				echo wp_kses( Features::locked( $id ), \TLDers\Core\Module::allowed_html() );
 			}
 		}
 	}
